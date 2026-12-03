@@ -1,0 +1,80 @@
+name: Bug report
+description: Something is broken, shows an error, or behaves differently from what it should.
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ **This issue will be public.** Do not include grades, enrollment, waitlist or hiring
+        outcomes, or anybody's name, CNetID, student ID or email, and crop or blur screenshots
+        that show them. If this is about your own account or data, close this form and use one
+        of the contact links on the previous page instead.
+  - type: dropdown
+    id: app
+    attributes:
+      label: Application
+      options:
+        - MPCS Courses (mpcs-courses.cs.uchicago.edu)
+        - Waitlist Management (waitlist.cs.uchicago.edu)
+        - CS Course Staff Hiring (course-staff-hiring.cs.uchicago.edu)
+        - Course Git Repositories (course-repos.cs.uchicago.edu)
+        - "Not sure / more than one"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Page address
+      description: The URL where the problem happens. Remove anything after a "?" if it looks like personal data.
+      placeholder: https://waitlist.cs.uchicago.edu/...
+  - type: dropdown
+    id: role
+    attributes:
+      label: What were you using the site as?
+      options:
+        - Student
+        - Instructor
+        - TA or grader
+        - Administrator
+        - Other
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the exact text of any error message.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+        3. See error
+  - type: input
+    id: when
+    attributes:
+      label: When did it happen?
+      description: Date and approximate time. This helps us find the error in our logs.
+      placeholder: "2026-12-03 around 2:15pm"
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+      placeholder: Firefox 140 on macOS
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before submitting
+      options:
+        - label: This issue contains no personal or student-record information, whether mine or anyone else's.
+          required: true
+        - label: I searched the existing issues and this one has not been reported yet.
+          required: true
